@@ -1,0 +1,61 @@
+{
+ "gemini-2.5-flash": {
+  "arms": {
+   "no context": "cand-C0125-GAIA",
+   "context, 1500-char prefix": "dist-owncontext",
+   "context, full length": "ctxfull-GAIA"
+  },
+  "paired": [
+   {
+    "judge": "gemini-2.5-flash",
+    "comparison": "no context vs context, 1500-char prefix",
+    "n": 100,
+    "delta": -0.0199,
+    "ci": [
+     -0.0847,
+     0.0432
+    ],
+    "p": 0.7608,
+    "favour_base": 20,
+    "favour_other": 23,
+    "lower95_1s": -0.0742
+   },
+   {
+    "judge": "gemini-2.5-flash",
+    "comparison": "no context vs context, full length",
+    "n": 102,
+    "delta": 0.1259,
+    "ci": [
+     0.0477,
+     0.2016
+    ],
+    "p": 0.0,
+    "favour_base": 47,
+    "favour_other": 11,
+    "lower95_1s": 0.0612
+   }
+  ]
+ },
+ "minimax-m3": {
+  "arms": {
+   "no context": "mm-minimal",
+   "context, full length": "mm-ctxfull"
+  },
+  "paired": [
+   {
+    "judge": "minimax-m3",
+    "comparison": "no context vs context, full length",
+    "n": 99,
+    "delta": 0.1333,
+    "ci": [
+     0.0685,
+     0.1999
+    ],
+    "p": 0.0002,
+    "favour_base": 34,
+    "favour_other": 9,
+    "lower95_1s": 0.0788
+   }
+  ]
+ }
+}

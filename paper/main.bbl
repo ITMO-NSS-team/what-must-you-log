@@ -1,0 +1,197 @@
+\begin{thebibliography}{27}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[AlSayyad et~al.(2026)AlSayyad, Huang, and Pal]{agenttrace}
+Adam AlSayyad, Kelvin~Yuxiang Huang, and Richik Pal.
+\newblock {AgentTrace}: A structured logging framework for agent system
+  observability.
+\newblock \emph{arXiv preprint arXiv:2602.10133}, 2026.
+
+\bibitem[Barke et~al.(2026)Barke, Goyal, Khare, Singh, Nath, and
+  Bansal]{agentrx}
+Shraddha Barke, Arnav Goyal, Alind Khare, Avaljot Singh, Suman Nath, and Chetan
+  Bansal.
+\newblock {AgentRx}: Diagnosing {AI} agent failures from execution
+  trajectories.
+\newblock \emph{arXiv preprint arXiv:2602.02475}, 2026.
+
+\bibitem[Bowman et~al.(2022)Bowman, Hyun, Perez, Chen, Pettit, Heiner,
+  et~al.]{scalableoversight}
+Samuel~R. Bowman, Jeeyoon Hyun, Ethan Perez, Edwin Chen, Craig Pettit, Scott
+  Heiner, et~al.
+\newblock Measuring progress on scalable oversight for large language models.
+\newblock \emph{arXiv preprint arXiv:2211.03540}, 2022.
+
+\bibitem[Cemri et~al.(2025)Cemri, Pan, Yang, Agrawal, Chopra, Tiwari, Keutzer,
+  Parameswaran, Klein, Ramchandran, Zaharia, Gonzalez, and Stoica]{mast}
+Mert Cemri, Melissa~Z. Pan, Shuyi Yang, Lakshya~A. Agrawal, Bhavya Chopra,
+  Rishabh Tiwari, Kurt Keutzer, Aditya Parameswaran, Dan Klein, Kannan
+  Ramchandran, Matei Zaharia, Joseph~E. Gonzalez, and Ion Stoica.
+\newblock Why do multi-agent {LLM} systems fail?
+\newblock \emph{arXiv preprint arXiv:2503.13657}, 2025.
+
+\bibitem[Chen et~al.(2026)Chen, Wang, Mu, Wang, Liu, Feng, and
+  Wang]{traceelephant}
+Mengzhuo Chen, Junjie Wang, Fangwen Mu, Yawen Wang, Zhe Liu, Huanxiang Feng,
+  and Qing Wang.
+\newblock Seeing the whole elephant: A benchmark for failure attribution in
+  {LLM}-based multi-agent systems.
+\newblock \emph{arXiv preprint arXiv:2604.22708}, 2026.
+
+\bibitem[Deshpande et~al.(2025)Deshpande, Gangal, Mehta, Krishnan, Kannappan,
+  and Qian]{trail}
+Darshan Deshpande, Varun Gangal, Hersh Mehta, Jitin Krishnan, Anand Kannappan,
+  and Rebecca Qian.
+\newblock {TRAIL}: Trace reasoning and agentic issue localization.
+\newblock \emph{arXiv preprint arXiv:2505.08638}, 2025.
+
+\bibitem[Dong et~al.(2024)Dong, Lu, and Zhu]{agentops}
+Liming Dong, Qinghua Lu, and Liming Zhu.
+\newblock {AgentOps}: Enabling observability of {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2411.05285}, 2024.
+
+\bibitem[Endsley(1995)]{endsley1995}
+Mica~R. Endsley.
+\newblock Toward a theory of situation awareness in dynamic systems.
+\newblock \emph{Human Factors}, 37\penalty0 (1):\penalty0 32--64, 1995.
+
+\bibitem[Golovin and Krause(2010)]{golovin2011}
+Daniel Golovin and Andreas Krause.
+\newblock Adaptive submodularity: Theory and applications in active learning
+  and stochastic optimization.
+\newblock \emph{arXiv preprint arXiv:1003.3967}, 2010.
+
+\bibitem[Greenblatt et~al.(2023)Greenblatt, Shlegeris, Sachan, and
+  Roger]{aicontrol}
+Ryan Greenblatt, Buck Shlegeris, Kshitij Sachan, and Fabien Roger.
+\newblock Ai control: Improving safety despite intentional subversion.
+\newblock \emph{arXiv preprint arXiv:2312.06942}, 2023.
+
+\bibitem[Hu et~al.(2026)Hu, Liu, Meng, and Zhao]{toolprivacy}
+Shijing Hu, Liang Liu, Zhu Meng, and Zhicheng Zhao.
+\newblock {ToolPrivacyBench}: Benchmarking purpose-bound privacy in tool-using
+  {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2606.28061}, 2026.
+
+\bibitem[Irving et~al.(2018)Irving, Christiano, and Amodei]{debate}
+Geoffrey Irving, Paul Christiano, and Dario Amodei.
+\newblock Ai safety via debate.
+\newblock \emph{arXiv preprint arXiv:1805.00899}, 2018.
+
+\bibitem[Kang et~al.(2025)Kang, Chen, Han, Inan, Wutschitz, Chen, Sim, and
+  Rajmohan]{acon}
+Minki Kang, Wei-Ning Chen, Dongge Han, Huseyin~A. Inan, Lukas Wutschitz, Yanzhi
+  Chen, Robert Sim, and Saravan Rajmohan.
+\newblock {ACON}: Optimizing context compression for long-horizon {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2510.00615}, 2025.
+
+\bibitem[Kong et~al.(2025)Kong, Zhang, Yin, Zhang, Zhang, Chen, Zhang, Zhang,
+  Zhu, and Feng]{aegis}
+Fanqi Kong, Ruijie Zhang, Huaxiao Yin, Guibin Zhang, Xiaofei Zhang, Ziang Chen,
+  Zhaowei Zhang, Xiaoyuan Zhang, Song-Chun Zhu, and Xue Feng.
+\newblock {Aegis}: Automated error generation and attribution for multi-agent
+  systems.
+\newblock \emph{arXiv preprint arXiv:2509.14295}, 2025.
+
+\bibitem[Korbak et~al.(2025)Korbak, Balesni, Barnes, Bengio, Benton, Bloom,
+  et~al.]{cotmonitor}
+Tomek Korbak, Mikita Balesni, Elizabeth Barnes, Yoshua Bengio, Joe Benton,
+  Joseph Bloom, et~al.
+\newblock Chain of thought monitorability: A new and fragile opportunity for ai
+  safety.
+\newblock \emph{arXiv preprint arXiv:2507.11473}, 2025.
+
+\bibitem[Krause and Guestrin(2012)]{krause2012voi}
+Andreas Krause and Carlos~E. Guestrin.
+\newblock Near-optimal nonmyopic value of information in graphical models.
+\newblock \emph{arXiv preprint arXiv:1207.1394}, 2012.
+
+\bibitem[L{\`u} et~al.(2025)L{\`u}, Kazemnejad, Meade, Patel, Shin, Zambrano,
+  Sta{\'n}czak, Shaw, Pal, and Reddy]{arb}
+Xing~Han L{\`u}, Amirhossein Kazemnejad, Nicholas Meade, Arkil Patel, Dongchan
+  Shin, Alejandra Zambrano, Karolina Sta{\'n}czak, Peter Shaw, Christopher~J.
+  Pal, and Siva Reddy.
+\newblock {AgentRewardBench}: Evaluating automatic evaluations of web agent
+  trajectories.
+\newblock \emph{arXiv preprint arXiv:2504.08942}, 2025.
+
+\bibitem[Moshkovich et~al.(2025)Moshkovich, Mulian, Zeltyn, Eder, Skarbovsky,
+  and Abitbol]{beyondblackbox}
+Dany Moshkovich, Hadar Mulian, Sergey Zeltyn, Natti Eder, Inna Skarbovsky, and
+  Roy Abitbol.
+\newblock Beyond black-box benchmarking: Observability, analytics, and
+  optimization of agentic systems.
+\newblock \emph{arXiv preprint arXiv:2503.06745}, 2025.
+
+\bibitem[Pan et~al.(2025)Pan, Arabzadeh, Cogo, Zhu, Xiong, Agrawal, Mao, Shen,
+  Pallerla, et~al.]{measuringagents}
+Melissa~Z. Pan, Negar Arabzadeh, Riccardo Cogo, Yuxuan Zhu, Alexander Xiong,
+  Lakshya~A. Agrawal, Huanzhi Mao, Emma Shen, Sid Pallerla, et~al.
+\newblock Measuring agents in production.
+\newblock \emph{arXiv preprint arXiv:2512.04123}, 2025.
+
+\bibitem[Sigelman et~al.(2010)Sigelman, Barroso, Burrows, Stephenson, Plakal,
+  Beaver, Jaspan, and Shanbhag]{dapper}
+Benjamin~H. Sigelman, Luiz~Andr{\'e} Barroso, Mike Burrows, Pat Stephenson,
+  Manoj Plakal, Donald Beaver, Saul Jaspan, and Chandan Shanbhag.
+\newblock Dapper, a large-scale distributed systems tracing infrastructure.
+\newblock Technical report, Google, Inc., 2010.
+
+\bibitem[Simon(1955)]{simon1955}
+Herbert~A. Simon.
+\newblock A behavioral model of rational choice.
+\newblock \emph{The Quarterly Journal of Economics}, 69\penalty0 (1):\penalty0
+  99--118, 1955.
+
+\bibitem[Wang et~al.(2026)Wang, Zhang, Cai, Liu, Sun, Sun, Wu, Dong, Zheng,
+  et~al.]{tracesurvey}
+Yiqi Wang, Jiaqi Zhang, Taotao Cai, Zirui Liu, Qingqiang Sun, Zequn Sun,
+  Zhangkai Wu, Manqing Dong, Mingkai Zheng, et~al.
+\newblock From agent traces to trust: A survey of evidence tracing and
+  execution provenance in {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2606.04990}, 2026.
+
+\bibitem[Zhang et~al.(2026)Zhang, Zhu, Shi, Liu, and Tang]{aftraj}
+Boxuan Zhang, Jianing Zhu, Zeru Shi, Dongfang Liu, and Ruixiang Tang.
+\newblock {AgentForesight}: Online auditing for early failure prediction in
+  multi-agent systems.
+\newblock \emph{arXiv preprint arXiv:2605.08715}, 2026.
+
+\bibitem[Zhang et~al.(2025{\natexlab{a}})Zhang, Wang, Chen, Zhou, Wang, and
+  Yan]{agentracer}
+Guibin Zhang, Junhao Wang, Junjie Chen, Wangchunshu Zhou, Kun Wang, and
+  Shuicheng Yan.
+\newblock {AgenTracer}: Who is inducing failure in the {LLM} agentic systems?
+\newblock \emph{arXiv preprint arXiv:2509.03312}, 2025{\natexlab{a}}.
+
+\bibitem[Zhang et~al.(2025{\natexlab{b}})Zhang, Yin, Zhang, Liu, Han, Zhang,
+  Li, Wang, Wang, Chen, and Wu]{whowhen}
+Shaokun Zhang, Ming Yin, Jieyu Zhang, Jiale Liu, Zhiguang Han, Jingyang Zhang,
+  Beibin Li, Chi Wang, Huazheng Wang, Yiran Chen, and Qingyun Wu.
+\newblock Which agent causes task failures and when? on automated failure
+  attribution of {LLM} multi-agent systems.
+\newblock \emph{arXiv preprint arXiv:2505.00212}, 2025{\natexlab{b}}.
+
+\bibitem[Zhidkovskaya et~al.(2026)Zhidkovskaya, Rapatskikh, Kaminski,
+  Barakhsin, Kalyuzhnaya, Druzhinin, Savchenko, Belikova, Polev, and
+  Nikitin]{pumpkin}
+Alina Zhidkovskaya, Kirill Rapatskikh, Jerzy Kaminski, Grigorii Barakhsin,
+  Anna~V. Kalyuzhnaya, Alexey Druzhinin, Andrey Savchenko, Julia Belikova,
+  Konstantin Polev, and Nikolay~O. Nikitin.
+\newblock Towards design of an automated judge for multi-agent systems.
+\newblock In \emph{Trustworthy Agentic {AI} Workshop at the {AAAI} Conference
+  on Artificial Intelligence}, 2026.
+
+\bibitem[Zhu et~al.(2025)Zhu, Liu, Li, Tian, Yang, Zhang, Han, Xie, Cui, Zhang,
+  Ma, Yu, Ramesh, Wu, et~al.]{aeb}
+Kunlun Zhu, Zijia Liu, Bingxuan Li, Muxin Tian, Yingxuan Yang, Jiaxun Zhang,
+  Pengrui Han, Qipeng Xie, Fuyang Cui, Weijia Zhang, Xiaoteng Ma, Xiaodong Yu,
+  Gowtham Ramesh, Jialian Wu, et~al.
+\newblock Where {LLM} agents fail and how they can learn from failures.
+\newblock \emph{arXiv preprint arXiv:2509.25370}, 2025.
+
+\end{thebibliography}

@@ -1,0 +1,44 @@
+[
+ {
+  "comparison": "outputs+ids vs outputs only",
+  "n": 219,
+  "acc_a": 30.14,
+  "acc_b": 6.85,
+  "delta": 23.29,
+  "ci": [
+   16.44,
+   30.59
+  ],
+  "discordant_a": 64,
+  "discordant_b": 13,
+  "p_mcnemar": 3.02e-09
+ },
+ {
+  "comparison": "outputs+ids vs metadata only",
+  "n": 219,
+  "acc_a": 30.14,
+  "acc_b": 6.85,
+  "delta": 23.29,
+  "ci": [
+   15.98,
+   30.59
+  ],
+  "discordant_a": 63,
+  "discordant_b": 12,
+  "p_mcnemar": 1.69e-09
+ },
+ {
+  "comparison": "outputs+ids vs full trace (60)",
+  "n": 60,
+  "acc_a": 36.67,
+  "acc_b": 26.67,
+  "delta": 10.0,
+  "ci": [
+   -1.67,
+   21.67
+  ],
+  "discordant_a": 10,
+  "discordant_b": 4,
+  "p_mcnemar": 0.18
+ }
+]

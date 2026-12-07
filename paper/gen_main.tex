@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering\footnotesize
+\caption{TRAIL GAIA, $n{=}117$ throughout. Components carried by each configuration, in the order
+identity, kind, status, duration, topology, outputs, context, diagnostics, telemetry
+($\bullet$ present, $\circ$ withheld). \emph{\%raw} is tokens as a share of the raw JSON.
+\emph{Loc} is location accuracy under each judge, each beside \emph{ch.}, a chance baseline drawing
+that configuration's own number of spans uniformly from that trace --- the comparison a
+gold-cardinality baseline gets wrong. Joint and category
+F1 are \textsc{gemini-2.5-flash}.}
+\label{tab:main}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Loc, \textsc{gemini}} & \multicolumn{2}{c}{Loc, \textsc{minimax}} & & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Configuration & Components & \%raw & acc. & ch. & acc. & ch. & Joint & CatF1 \\
+\midrule
+Minimal & $\scriptstyle \bullet\bullet\bullet\circ\circ\bullet\circ\circ\circ$ & 2.33 & \textbf{0.390} & 0.153 & \textbf{0.368} & 0.099 & 0.079 & 0.366 \\
+Full struct. & $\scriptstyle \bullet\bullet\bullet\bullet\bullet\bullet\bullet\bullet\bullet$ & 6.08 & 0.381 & 0.113 & 0.279 & 0.086 & \textbf{0.125} & 0.339 \\
+$-$ctx, $-$topo & $\scriptstyle \bullet\bullet\bullet\bullet\circ\bullet\circ\bullet\bullet$ & 3.47 & 0.349 & 0.115 & 0.355 & 0.097 & 0.095 & 0.336 \\
+$-$context & $\scriptstyle \bullet\bullet\bullet\bullet\bullet\bullet\circ\bullet\bullet$ & 3.52 & 0.333 & 0.103 & 0.312 & 0.098 & 0.083 & 0.303 \\
+Raw JSON & \multicolumn{1}{c}{\scriptsize all, unserialised} & 100.00 & 0.301 & 0.109 & 0.326 & 0.096 & 0.105 & \textbf{0.383} \\
+$-$outputs & $\scriptstyle \bullet\bullet\bullet\bullet\bullet\circ\bullet\bullet\bullet$ & 3.96 & 0.063 & 0.098 & 0.112 & 0.089 & 0.012 & 0.272 \\
+Metadata only & $\scriptstyle \bullet\bullet\bullet\bullet\circ\circ\circ\circ\bullet$ & 0.35 & 0.069 & 0.075 & 0.041 & 0.036 & 0.000 & 0.141 \\
+Identity only & $\scriptstyle \bullet\circ\circ\circ\circ\circ\circ\circ\circ$ & 0.12 & 0.019 & 0.017 & 0.007 & 0.022 & 0.003 & 0.050 \\
+\bottomrule
+\end{tabular}
+\end{table}

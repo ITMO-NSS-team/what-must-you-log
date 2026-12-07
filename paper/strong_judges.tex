@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering\small
+\caption{Follow-up GAIA localisation results. Upper panel: parsed/expected traces and mean accuracy under complete-case (CC) and all-117 zero-filled (ZF) conventions. Pro full context has one missing completion and one parse failure; Opus full context has three context-limit failures. All other arms have 117 parsed completions. Lower panel: minimal minus comparator, paired 95\% bootstrap intervals. Negative favours the comparator.}
+\label{tab:strong}
+\begin{tabular}{@{}llrrr@{}}
+\toprule Judge & Arm & Parsed & CC & ZF \\
+\midrule
+Pro & Minimal & 117/117 & 0.356 & 0.356 \\
+Pro & Minimal repeat & 117/117 & 0.368 & 0.368 \\
+Pro & Full structured & 117/117 & 0.385 & 0.385 \\
+Pro & Full context & 115/117 & 0.390 & 0.384 \\
+Opus & Minimal & 117/117 & 0.532 & 0.532 \\
+Opus & Minimal repeat & 117/117 & 0.535 & 0.535 \\
+Opus & Full structured & 117/117 & 0.551 & 0.551 \\
+Opus & Full context & 114/117 & 0.556 & 0.541 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{tabular}{@{}lllrr@{}}
+\toprule Judge & Comparator & Convention & $n$ & $\Delta$ [95\% CI] \\
+\midrule
+Pro & Full structured & CC = ZF & 117 & $-0.029$ [$-0.072$, $+0.012$] \\
+Pro & Full context & CC & 115 & $-0.032$ [$-0.073$, $+0.008$] \\
+Pro & Full context & ZF & 117 & $-0.028$ [$-0.070$, $+0.014$] \\
+Opus & Full structured & CC = ZF & 117 & $-0.019$ [$-0.052$, $+0.015$] \\
+Opus & Full context & CC & 114 & $-0.014$ [$-0.050$, $+0.022$] \\
+Opus & Full context & ZF & 117 & $-0.009$ [$-0.044$, $+0.026$] \\
+\bottomrule
+\end{tabular}
+\end{table}

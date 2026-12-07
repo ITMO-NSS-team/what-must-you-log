@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering\footnotesize
+\caption{Two external corpora, each run under its own authors' prompt and scorer, unmodified.
+$\Delta$ is paired against the row above the block's rule, with a bootstrap 95\% interval.
+\emph{TraceElephant} (step accuracy; all 220 traces run, scored over the 219 carrying a step-level
+gold label, one annotated \texttt{none}; published figures 16.0 output-only and 28.1 full trace;
+McNemar on discordant pairs). \emph{AEGIS} (600 traces, cluster bootstrap resampling traces, so
+both arms see the same draw; removing the metadata that names each agent). The two corpora answer
+different questions, and agree: labels make a step addressable, content says what went wrong.}
+\label{tab:replications}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Configuration & Metric & $\Delta$ [95\% CI] \\
+\midrule
+\multicolumn{3}{@{}l}{\textsc{TraceElephant}, step accuracy} \\
+Outputs $+$ identifiers & \textbf{30.14} & \\
+Outputs only & 6.85 & $-23.3$ [$-31$, $-16$] \\
+Identifiers only & 6.85 & $-23.3$ [$-31$, $-16$] \\
+Chance, uniform step & 5.96 & \\
+Full trace, subset of 60 & 26.67 & $-10.0$ [$-22$, $+2$] \\
+\midrule
+\multicolumn{3}{@{}l}{\textsc{AEGIS}, micro-F1} \\
+Native, agent attribution & \textbf{65.31} & \\
+\quad metadata removed & 0.71 & $-64.6$ [$-67.8$, $-61.2$] \\
+Native, error type & 26.19 & \\
+\quad metadata removed & 25.17 & $-1.0$ [$-2.8$, $+0.7$] \\
+\bottomrule
+\end{tabular}
+\end{table}

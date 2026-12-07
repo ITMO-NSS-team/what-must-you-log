@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+trail/
+external/
+aegis/data/
+te/data/
+results/*/_calls.jsonl
+results/*/_responses.jsonl
+results/*/_their_format.jsonl

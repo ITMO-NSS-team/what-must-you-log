@@ -1,0 +1,16 @@
+{
+  "_source": "DATA_PROVENANCE.md, 'Field truncation' section. Measured over the 117 GAIA traces, cl100k. Nothing here is recomputed.",
+  "raw_json_tokens": 27356426,
+  "components": [
+    {"name": "context",     "field": "input.value",   "untruncated": 10515337, "clipped": 677431},
+    {"name": "outputs",     "field": "output.value",  "untruncated": 1336057,  "clipped": 578886},
+    {"name": "diagnostics", "field": "logs + events", "untruncated": 577803,   "clipped": 327049},
+    {"name": "identity",    "field": "span_id + name","untruncated": 50000,    "clipped": 50000},
+    {"name": "status",      "field": "status_code",   "untruncated": 40817,    "clipped": 16173},
+    {"name": "duration",    "field": "timestamps",    "untruncated": 22317,    "clipped": 22317},
+    {"name": "telemetry",   "field": "token counts",  "untruncated": 11677,    "clipped": 11677},
+    {"name": "kind",        "field": "span.kind",     "untruncated": 5242,     "clipped": 5242}
+  ],
+  "survival": {"context": 6.4, "outputs": 43.3},
+  "notes": "The clip is DEFAULT_TRUNC = 1500 characters per field value (status_message at 200), identical across every structured configuration."
+}

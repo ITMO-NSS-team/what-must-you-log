@@ -1,0 +1,18 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Judge & Config. & Recall & Prec. & MacF1 & MicF1 & Preds \\
+\midrule
+\textsc{gem.} & minimal & 0.415 & 0.336 & 0.345 & 0.292 & 4.03 \\
+ & full struct. & 0.391 & 0.404 & 0.369 & 0.270 & 2.95 \\
+ & raw JSON & 0.343 & 0.358 & 0.335 & 0.234 & 2.84 \\
+ & $-$C6 & 0.363 & 0.393 & 0.358 & 0.292 & 2.87 \\
+ & identity & 0.021 & 0.042 & 0.021 & 0.036 & 0.36 \\
+\midrule
+\textsc{mm} & minimal & 0.395 & 0.459 & 0.399 & 0.330 & 2.44 \\
+ & full struct. & 0.306 & 0.353 & 0.310 & 0.210 & 2.23 \\
+ & raw JSON & 0.365 & 0.414 & 0.369 & 0.269 & 2.14 \\
+ & $-$C6 & 0.325 & 0.365 & 0.328 & 0.267 & 2.35 \\
+ & identity & 0.007 & 0.017 & 0.008 & 0.014 & 0.69 \\
+\bottomrule
+\end{tabular}

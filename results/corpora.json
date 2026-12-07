@@ -1,0 +1,24 @@
+{
+  "_source": "Table 1 of the paper (tab:corpora in paper/main-fig.tex). Values are the measurements the table rounds for display; TRAIL is carried at the table's own precision because the full 148-trace release, not the 127-trace redistribution, is what the paper reports. Nothing here is recomputed.",
+  "_units": "cl100k tokens per trace",
+  "corpora": [
+    {"name": "AFTraj",           "n": 1114, "min": 372,   "median": 1020,   "max": 10685,   "split": false, "telemetry": "no"},
+    {"name": "Who&When",         "n": 184,  "min": 989,   "median": 3358,   "max": 76520,   "split": false, "telemetry": "no"},
+    {"name": "AEGIS",            "n": 600,  "min": 848,   "median": 6462,   "max": 54244,   "split": false, "telemetry": "part"},
+    {"name": "AgenTracer",       "n": 127,  "min": 1280,  "median": 6711,   "max": 79651,   "split": false, "telemetry": "no"},
+    {"name": "AgentRx",          "n": 73,   "min": 2736,  "median": 10317,  "max": 81362,   "split": false, "telemetry": "no"},
+    {"name": "AgentErrorBench",  "n": 200,  "min": 1649,  "median": 63894,  "max": 2146891, "split": false, "telemetry": "no"},
+    {"name": "TRAIL",            "n": 148,  "min": 22100, "median": 102000, "max": 3410000, "split": true,  "telemetry": "yes"},
+    {"name": "Pumpkin",          "n": 87,   "min": 2512,  "median": 122233, "max": 2721149, "split": true,  "telemetry": "yes"},
+    {"name": "AgentRewardBench", "n": 396,  "min": 8205,  "median": 144750, "max": 667848,  "split": true,  "telemetry": "yes"},
+    {"name": "TraceElephant",    "n": 220,  "min": 12014, "median": 166182, "max": 3295915, "split": true,  "telemetry": "part"}
+  ],
+  "tokens_per_step": [
+    {"name": "AFTraj",           "steps": 11, "tokens_per_step": 92},
+    {"name": "Who&When",         "steps": 10, "tokens_per_step": 284},
+    {"name": "AEGIS",            "steps": 10, "tokens_per_step": 397},
+    {"name": "AgenTracer",       "steps": 13, "tokens_per_step": 447},
+    {"name": "AgentRewardBench", "steps": 31, "tokens_per_step": 3205},
+    {"name": "TraceElephant",    "steps": 21, "tokens_per_step": 5016}
+  ]
+}

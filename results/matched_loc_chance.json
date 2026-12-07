@@ -1,0 +1,101 @@
+[
+ {
+  "run": "cand-C0125-GAIA",
+  "n": 105,
+  "observed": 0.4347,
+  "preds_per_trace": 4.09,
+  "chance_matched": 0.1714,
+  "chance_sd": 0.0269,
+  "sd_above": 9.8
+ },
+ {
+  "run": "full-structured-GAIA",
+  "n": 111,
+  "observed": 0.4014,
+  "preds_per_trace": 2.97,
+  "chance_matched": 0.1214,
+  "chance_sd": 0.0197,
+  "sd_above": 14.2
+ },
+ {
+  "run": "noC6-GAIA",
+  "n": 107,
+  "observed": 0.3637,
+  "preds_per_trace": 2.97,
+  "chance_matched": 0.1136,
+  "chance_sd": 0.0188,
+  "sd_above": 13.3
+ },
+ {
+  "run": "raw-GAIA",
+  "n": 103,
+  "observed": 0.3418,
+  "preds_per_trace": 2.88,
+  "chance_matched": 0.1259,
+  "chance_sd": 0.0213,
+  "sd_above": 10.1
+ },
+ {
+  "run": "C0only-GAIA",
+  "n": 110,
+  "observed": 0.02,
+  "preds_per_trace": 0.35,
+  "chance_matched": 0.0178,
+  "chance_sd": 0.009,
+  "sd_above": 0.2
+ },
+ {
+  "run": "cheaponly-GAIA",
+  "n": 110,
+  "observed": 0.0733,
+  "preds_per_trace": 1.81,
+  "chance_matched": 0.0793,
+  "chance_sd": 0.0186,
+  "sd_above": -0.3
+ },
+ {
+  "run": "mm-minimal",
+  "n": 107,
+  "observed": 0.4024,
+  "preds_per_trace": 2.43,
+  "chance_matched": 0.107,
+  "chance_sd": 0.0177,
+  "sd_above": 16.6
+ },
+ {
+  "run": "mm-full",
+  "n": 104,
+  "observed": 0.3139,
+  "preds_per_trace": 2.29,
+  "chance_matched": 0.0998,
+  "chance_sd": 0.0198,
+  "sd_above": 10.8
+ },
+ {
+  "run": "mm-raw",
+  "n": 102,
+  "observed": 0.3734,
+  "preds_per_trace": 2.18,
+  "chance_matched": 0.1113,
+  "chance_sd": 0.0209,
+  "sd_above": 12.6
+ },
+ {
+  "run": "mm-noC6",
+  "n": 112,
+  "observed": 0.3263,
+  "preds_per_trace": 2.4,
+  "chance_matched": 0.1057,
+  "chance_sd": 0.0211,
+  "sd_above": 10.4
+ },
+ {
+  "run": "mm-C0only",
+  "n": 112,
+  "observed": 0.0072,
+  "preds_per_trace": 0.67,
+  "chance_matched": 0.0244,
+  "chance_sd": 0.0098,
+  "sd_above": -1.8
+ }
+]

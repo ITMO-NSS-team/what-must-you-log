@@ -1,0 +1,302 @@
+[
+ {
+  "trace": "assistant_bench_task_18_gpt_4o_1qg6k1eit88j",
+  "gt_step": "7",
+  "pred_step": "22"
+ },
+ {
+  "trace": "assistant_bench_task_20_gpt_4o_y875w3n64g5u",
+  "gt_step": "15",
+  "pred_step": "9"
+ },
+ {
+  "trace": "assistant_bench_task_2_gpt_4o_iepkkrix9ql4",
+  "gt_step": "47",
+  "pred_step": "18"
+ },
+ {
+  "trace": "assistant_bench_task_3_gpt_4o_vw03daifbn17",
+  "gt_step": "34",
+  "pred_step": null
+ },
+ {
+  "trace": "assistant_bench_task_9_gpt_4o_mu677jiqf6ex",
+  "gt_step": "27",
+  "pred_step": "27"
+ },
+ {
+  "trace": "assistantbench_task_28_gpt-4o_zbdtn0ovf4x2",
+  "gt_step": "6",
+  "pred_step": "10"
+ },
+ {
+  "trace": "assistantbench_task_2_gpt-4o_i5qylu4ru0rs",
+  "gt_step": "12",
+  "pred_step": "8"
+ },
+ {
+  "trace": "assistantbench_task_31_gpt-4o_dy9f8k11j71z",
+  "gt_step": "10",
+  "pred_step": "22"
+ },
+ {
+  "trace": "astropy__astropy-13236",
+  "gt_step": "10",
+  "pred_step": "13"
+ },
+ {
+  "trace": "django__django-11239",
+  "gt_step": "4",
+  "pred_step": "11"
+ },
+ {
+  "trace": "django__django-11333",
+  "gt_step": "10",
+  "pred_step": "6"
+ },
+ {
+  "trace": "django__django-11532",
+  "gt_step": "4",
+  "pred_step": null
+ },
+ {
+  "trace": "django__django-11734",
+  "gt_step": "24",
+  "pred_step": null
+ },
+ {
+  "trace": "django__django-11820",
+  "gt_step": "34",
+  "pred_step": null
+ },
+ {
+  "trace": "django__django-11848",
+  "gt_step": "13",
+  "pred_step": "7"
+ },
+ {
+  "trace": "gaia_task_104_gpt-4o_3vyyoxmjamul",
+  "gt_step": "5",
+  "pred_step": null
+ },
+ {
+  "trace": "gaia_task_104_gpt_4o_90jninbauwfv",
+  "gt_step": "25",
+  "pred_step": "25"
+ },
+ {
+  "trace": "gaia_task_124_gpt_4o_uz6dqfin244q",
+  "gt_step": "7",
+  "pred_step": "7"
+ },
+ {
+  "trace": "gaia_task_125_gpt-4o_uvp7tqi212j1",
+  "gt_step": "23",
+  "pred_step": "21"
+ },
+ {
+  "trace": "gaia_task_127_gpt_4o_zdzl3lp4yzzm",
+  "gt_step": "6",
+  "pred_step": null
+ },
+ {
+  "trace": "gaia_task_128_gpt-4o_y8bkbhizlwr1",
+  "gt_step": "15",
+  "pred_step": "5"
+ },
+ {
+  "trace": "gaia_task_131_gpt_4o_jl6sojdohis5",
+  "gt_step": "7",
+  "pred_step": "26"
+ },
+ {
+  "trace": "gaia_task_133_gpt-4o_hy4iii19wg2y",
+  "gt_step": "8",
+  "pred_step": "7"
+ },
+ {
+  "trace": "gaia_task_136_gpt-4o_20psw1p1yzvk",
+  "gt_step": "13",
+  "pred_step": "5"
+ },
+ {
+  "trace": "gaia_task_138_gpt_4o_b9y8e6uaphsu",
+  "gt_step": "10",
+  "pred_step": "10"
+ },
+ {
+  "trace": "gaia_task_13_gpt-4o_xs85jeo2kwvk",
+  "gt_step": "3",
+  "pred_step": "3"
+ },
+ {
+  "trace": "gaia_task_143_gpt_4o_7v2g71jb0i39",
+  "gt_step": "21",
+  "pred_step": "6"
+ },
+ {
+  "trace": "gaia_task_147_gpt-4o_ij8wdnvs3gnu",
+  "gt_step": "5",
+  "pred_step": "5"
+ },
+ {
+  "trace": "gaia_task_14_gpt_4o_ezkdnwbzns2x",
+  "gt_step": "42",
+  "pred_step": "16"
+ },
+ {
+  "trace": "gaia_task_153_gpt_4o_e8732vyd8y63",
+  "gt_step": "4",
+  "pred_step": "4"
+ },
+ {
+  "trace": "gaia_task_156_gpt-4o_9s0s7753pgbd",
+  "gt_step": "13",
+  "pred_step": "13"
+ },
+ {
+  "trace": "gaia_task_158_gpt-4o_v09k8hwavwz7",
+  "gt_step": "13",
+  "pred_step": "11"
+ },
+ {
+  "trace": "gaia_task_158_gpt_4o_fmdlzqe6d7g5",
+  "gt_step": "14",
+  "pred_step": "5"
+ },
+ {
+  "trace": "gaia_task_163_gpt-4o_br8gwfpkycn7",
+  "gt_step": "5",
+  "pred_step": "7"
+ },
+ {
+  "trace": "gaia_task_163_gpt_4o_coyf1emzjjgy",
+  "gt_step": "11",
+  "pred_step": "20"
+ },
+ {
+  "trace": "gaia_task_164_gpt_4o_qpqjd8n69kwy",
+  "gt_step": "11",
+  "pred_step": "11"
+ },
+ {
+  "trace": "gaia_task_19_gpt-4o_o0htp2rn5jvn",
+  "gt_step": "13",
+  "pred_step": "11"
+ },
+ {
+  "trace": "gaia_task_1_gpt-4o_n7moz0t37b1w",
+  "gt_step": "5",
+  "pred_step": "9"
+ },
+ {
+  "trace": "gaia_task_21_gpt_4o_bm0cov7w2bcs",
+  "gt_step": "24",
+  "pred_step": "9"
+ },
+ {
+  "trace": "gaia_task_24_gpt-4o_sq9nx9f5p7il",
+  "gt_step": "1",
+  "pred_step": "4"
+ },
+ {
+  "trace": "gaia_task_28_gpt_4o_3aiyh1zupx9p",
+  "gt_step": "5",
+  "pred_step": "6"
+ },
+ {
+  "trace": "gaia_task_2_gpt_4o_o939nb6c1l81",
+  "gt_step": "7",
+  "pred_step": null
+ },
+ {
+  "trace": "gaia_task_37_gpt_4o_tbzo16n97htr",
+  "gt_step": "25",
+  "pred_step": "6"
+ },
+ {
+  "trace": "gaia_task_38_gpt-4o_phtzcdl8l3jb",
+  "gt_step": "9",
+  "pred_step": "5"
+ },
+ {
+  "trace": "gaia_task_39_gpt_4o_m8gv0vyms4op",
+  "gt_step": "3",
+  "pred_step": null
+ },
+ {
+  "trace": "gaia_task_3_gpt-4o_02olzhrya2sq",
+  "gt_step": "2",
+  "pred_step": "2"
+ },
+ {
+  "trace": "gaia_task_42_gpt_4o_9kn0zrc5l9w1",
+  "gt_step": "24",
+  "pred_step": "30"
+ },
+ {
+  "trace": "gaia_task_43_gpt_4o_vf12v672b645",
+  "gt_step": "6",
+  "pred_step": "26"
+ },
+ {
+  "trace": "gaia_task_52_gpt-4o_vw729mqtm5to",
+  "gt_step": "13",
+  "pred_step": "13"
+ },
+ {
+  "trace": "gaia_task_54_gpt-4o_8ofz3ywtc7zl",
+  "gt_step": "9",
+  "pred_step": "9"
+ },
+ {
+  "trace": "gaia_task_55_gpt_4o_pr5s6osqy6v7",
+  "gt_step": "6",
+  "pred_step": "7"
+ },
+ {
+  "trace": "gaia_task_56_gpt-4o_74o3dz5v6438",
+  "gt_step": "9",
+  "pred_step": "5"
+ },
+ {
+  "trace": "gaia_task_59_gpt-4o_ll47f20jbsfw",
+  "gt_step": "5",
+  "pred_step": "5"
+ },
+ {
+  "trace": "gaia_task_79_gpt_4o_slp6bq86uxyr",
+  "gt_step": "9",
+  "pred_step": "9"
+ },
+ {
+  "trace": "gaia_task_82_gpt-4o_rsu7a9vsi43f",
+  "gt_step": "8",
+  "pred_step": "8"
+ },
+ {
+  "trace": "matplotlib__matplotlib-20826",
+  "gt_step": "8",
+  "pred_step": "8"
+ },
+ {
+  "trace": "mwaskom__seaborn-3069",
+  "gt_step": "13",
+  "pred_step": "14"
+ },
+ {
+  "trace": "pydata__xarray-2905",
+  "gt_step": "4",
+  "pred_step": "6"
+ },
+ {
+  "trace": "sphinx-doc__sphinx-10435",
+  "gt_step": "7",
+  "pred_step": "8"
+ },
+ {
+  "trace": "sphinx-doc__sphinx-10466",
+  "gt_step": "6",
+  "pred_step": "14"
+ }
+]

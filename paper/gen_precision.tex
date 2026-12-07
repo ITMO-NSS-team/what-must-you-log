@@ -1,0 +1,25 @@
+\begin{table}[b]
+\centering\footnotesize
+\caption{Localisation under precision weighting. TRAIL's location accuracy is recall over span
+identifiers and does not penalise naming extra spans, so every comparison is repeated here on
+macro-F1 over the same paired traces. \emph{macro-F1} gives the minimal configuration's value and
+the other's; $\Delta$ is paired with a bootstrap 95\% interval and a two-sided sign test. The last
+two rows add context back to the minimal configuration rather than removing a component from the
+full one. Positive favours the minimal configuration throughout.}
+\label{tab:precision}
+\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrcr@{\hskip 9pt}rrcr@{}}
+\toprule
+ & \multicolumn{4}{c}{\textsc{gemini-2.5-flash}} & \multicolumn{4}{c}{\textsc{minimax-m3}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+vs.\ minimal & $n$ & macro-F1 & $\Delta$ [95\% CI] & $p$ & $n$ & macro-F1 & $\Delta$ [95\% CI] & $p$ \\
+\midrule
+Full structured & 106 & 0.345/0.369 & $-0.024$ [$-0.088$, $+0.038$] & 0.505 & 102 & 0.399/0.310 & $+0.089$ [$+0.026$, $+0.152$] & $<$0.001 \\
+Raw JSON dump & 97 & 0.375/0.335 & $+0.041$ [$-0.031$, $+0.110$] & 0.057 & 101 & 0.429/0.369 & $+0.060$ [$-0.003$, $+0.121$] & 0.052 \\
+$-$context & 102 & 0.351/0.358 & $-0.007$ [$-0.068$, $+0.052$] & 0.810 & 108 & 0.403/0.328 & $+0.075$ [$+0.021$, $+0.129$] & 0.021 \\
+Identity only & 104 & 0.356/0.021 & $+0.335$ [$+0.274$, $+0.396$] & $<$0.001 & 108 & 0.398/0.008 & $+0.389$ [$+0.324$, $+0.456$] & $<$0.001 \\
+$+$context, prefix & 100 & 0.340/0.382 & $-0.042$ [$-0.093$, $+0.008$] & 0.044 & --- & --- & --- & --- \\
+$+$context, full field & 102 & 0.363/0.311 & $+0.052$ [$-0.016$, $+0.116$] & 0.020 & 99 & 0.404/0.299 & $+0.105$ [$+0.040$, $+0.170$] & 0.005 \\
+\bottomrule
+\end{tabular}
+\end{table}

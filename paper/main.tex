@@ -1,0 +1,715 @@
+% Camera-ready revision, 16 November 2026. Derived from the accepted workshop source.
+\documentclass{article}
+\usepackage[final]{neurips_2026}
+\makeatletter
+\renewcommand{\@noticestring}{Workshop on Who Verifies the Agents? Toward Reliable Agent Development, NeurIPS 2026.}
+\makeatother
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{microtype}
+\frenchspacing
+
+\title{What Must You Log? Decision-Sufficient Trace Signals\\ for Agent Failure Attribution}
+\author{Grigorii Barakhsin \qquad Anna Kalyuzhnaya \\
+ITMO University, Saint Petersburg, Russia \\
+\texttt{barakhsin@gmail.com}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agent-failure diagnosis depends on the trace fields shown to the reviewer. Across ten public
+agent-failure corpora, median trace size spans a 163-fold range and only four separate model inputs
+from outputs. Holding TRAIL's taxonomy, judge prompt and scoring code fixed, we vary the fields
+provided to an LLM judge. Removing \texttt{output.value}, which includes tool returns, reduces
+localisation accuracy from 0.381 to 0.063 on Gemini 2.5 Flash. The smallest tested configuration
+retains outputs, step identifiers, span kind and status at 2.33\% of raw token volume. Its comparison
+with the full structured trace depends on the judge: MiniMax M3 improves, while intervals for
+Gemini 2.5 Flash, Gemini 3.1 Pro and Claude Opus 5.5 include both gains and losses. Full context
+replay reduces localisation accuracy by about 0.13 on the first two judges, but this penalty is
+not detected on the latter two. Category F1 and joint attribution peak on other configurations.
+The results support evaluating reduced judge inputs for localisation; they establish neither a
+universal sufficient signal set nor a policy for deleting the underlying trace.
+
+\end{abstract}
+
+\section{Introduction}
+
+When an LLM agent system fails, someone must work out what happened: which step went wrong, what
+kind of error it was, and what to change. That determination is made from the execution trace. If a
+signal it requires was never recorded, no amount of reviewer skill, human or model, recovers it. The
+trace fixes a ceiling on how well any failure can be diagnosed, and it fixes that ceiling at
+instrumentation time, long before anyone reviews anything.
+
+Trace infrastructure was not built with that ceiling in mind. It was built for engineering
+debugging, and each framework records whatever it happens to emit. The result is an absence of convention rather than
+uniform over-logging. Table~\ref{tab:corpora} surveys ten public agent-failure
+corpora. Median trace size runs from 1{,}020 to 166{,}182 tokens, a 163-fold spread, and across
+individual traces the spread approaches four orders of magnitude: the smallest is 372 tokens, the
+largest 3.4 million, a factor of 9{,}180. Twenty-eight traces exceed a million tokens, across four
+corpora. Four of the ten store model input separately from output. Formats at the small end discard
+the model's context entirely and those at the large end keep every token of it, with no published
+measurement behind either choice.
+
+Reduction is already practised without an evidence base for what to reduce. AgentRewardBench
+\citep{arb} ships a filtered accessibility tree in place of the raw page and stays usable, while
+retaining replayed context whose usefulness we test under several judges.
+
+Run length is not what varies. Median steps per trace are comparable, 10 to 31, while median tokens
+\emph{per step} run from 92 in AFTraj to 5{,}016 in TraceElephant. Where a corpus states a reason it
+tracks the decision the corpus serves. AFTraj accompanies an \emph{online} auditor that re-reads the
+prefix at every step \citep{aftraj}, so its traces are terse; TRAIL, built for post-hoc annotation,
+keeps everything the instrumentation emitted.
+
+We take that gap as the problem. Asking how to compress a trace produces heuristics indifferent to
+what a reviewer needs. Asking how a fixed judge performs with different fields produces a testable input-selection question. The largest field is also the most sensitive: serialised model
+inputs hold the prompts, retrieved documents and user data an agent was shown, so reducing their exposure is a motivation for input selection, although we do not measure privacy or leakage.
+
+We use decision-sufficient traces as a design question and test one operational case: locating
+annotated failures on TRAIL \citep{trail}. The benchmark contains 148 traces with span-level
+locations and a 21-category taxonomy. Its field-addressable representation lets us separate
+components that would require additional parsing or annotation in flat conversational formats.
+Our measurements condition on the judge, prompt, scorer and dataset; they do not identify an
+intrinsic minimum independent of those choices.
+
+Our contributions are:
+\begin{itemize}
+\item \textbf{Controlled field ablations.} Outputs with identifiers, kind and status use 2.33\%
+of raw token volume. Removing outputs causes a large localisation loss. Kind and status have
+not each been shown necessary, so this is the smallest configuration tested.
+\item \textbf{Judge-dependent context effects.} Supplying full context reduces localisation on
+Gemini 2.5 Flash and MiniMax M3. Follow-up runs on Gemini 3.1 Pro and Claude Opus 5.5 do not detect
+this penalty. We report uncertainty rather than claim non-inferiority without a pre-specified margin.
+\item \textbf{External addressability checks.} TraceElephant tests output text with and without
+identifiers; AEGIS tests agent metadata. These support narrower claims about addressability, not
+replication of every TRAIL field effect.
+\item \textbf{Metric and baseline checks.} Prediction-count-matched baselines distinguish signal
+from guessing. Weighted category F1 is not monotone in prediction count, although predicting all
+21 categories empirically scores 0.473. Localisation, categorisation and their conjunction favour
+different configurations.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Ten public agent-failure corpora disagree about what a trace should contain. Tokens per
+trace \emph{as distributed} (GPT-4 tokeniser); several corpora ship a reduced representation rather
+than everything their runs produced, AgentRewardBench most clearly, at 45M tokens retained against
+982M of raw DOM, so this conflates format choice with distribution choice. \emph{Spl.} is whether
+model input is stored separately from output; \emph{Tel.} whether execution telemetry is retained.
+Every row is measured on the corpus as its authors publish it: TRAIL is all 148 traces of the
+release, not the 127-trace redistribution that omits nineteen short GAIA traces and so reports a
+median above 160K. Sources, in
+table order: \citet{aftraj}; \citet{whowhen}; \citet{aegis}; \citet{agentracer}; \citet{agentrx};
+\citet{aeb}; \citet{pumpkin}; \citet{arb}; \citet{trail}; \citet{traceelephant}.}
+\label{tab:corpora}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrlcc@{}}
+\toprule
+Corpus & $n$ & median & range & Spl. & Tel. \\
+\midrule
+AFTraj & 1114 & 1.0K & 372--10.7K & no & no \\
+Who\&When & 184 & 3.4K & 989--76.5K & no & no \\
+AEGIS & 600 & 6.5K & 848--54.2K & no & part \\
+AgenTracer & 127 & 6.7K & 1.3K--79.7K & no & no \\
+AgentRx & 73 & 10.3K & 2.7K--81.4K & no & no \\
+AgentErrorB. & 200 & 63.9K & 1.6K--2.15M & no & no \\
+TRAIL & 148 & 102K & 22.1K--3.41M & yes & yes \\
+Pumpkin & 87 & 122K & 2.5K--2.72M & yes & yes \\
+AgentRewardB. & 396 & 145K & 8.2K--668K & yes & yes \\
+TraceElephant & 220 & 166K & 12.0K--3.30M & yes & part \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Decision-Sufficient Traces}
+Let $\Sigma$ denote trace signals, $S$ a lifecycle stage and $D$ a decision class.
+We use $F(S,D)$ to denote a candidate signal set for supporting that decision. Several sets may
+work, and their adequacy depends on the reviewer and evaluation protocol. Here $D$ is post-hoc
+failure localisation by a fixed LLM judge. We compare candidate inputs through paired accuracy
+and uncertainty intervals. Withholding fields measures the judge's use of the remaining evidence;
+it does not show that the withheld fields could never help another reviewer. We do not establish
+a unique minimum or non-inferiority under a pre-specified margin. A full trace can always be
+retained and transformed into the reduced view at evaluation time.
+
+\section{Setting}
+
+\paragraph{Benchmark.} TRAIL comprises 148 traces (117 GAIA, 31 SWE-Bench) with 841 annotated errors
+over a 21-leaf taxonomy, distributed as OpenTelemetry spans. Its reference pipeline serialises the
+whole trace to JSON and asks a judge to return errors with a category and a span identifier. Scoring
+is TRAIL's own: location accuracy is recall over span identifiers, joint accuracy requires category
+and location together, and category F1 is a weighted multi-label score over a 21-dimensional
+presence vector. We import their prompt and scorer without modification.
+
+\paragraph{Judges.} Two backbones from different vendors, \textsc{gemini-2.5-flash} at low reasoning
+effort and \textsc{minimax-m3} at high, both at temperature 0. Neither is fine-tuned. Follow-up comparisons use Gemini 3.1 Pro (High) through an Antigravity
+route and Claude Opus 5.5 with high effort and adaptive thinking. The Pro route reports
+\texttt{gemini-pro-default}; its temperature-zero request is not enforced by the service.
+Opus uses \texttt{claude-opus-5-5} with no temperature setting. These follow-up runs are sampled;
+each has a repeated minimal arm and covers minimal, full structured and full-context inputs.
+They do not repeat the entire field ablation.
+
+\paragraph{Components.} We decompose a span into nine addressable components and control each
+independently. Three carry the argument:
+
+\begin{description}\itemsep1pt \parskip0pt
+\item[Identity] \texttt{span\_id} and \texttt{span\_name}, always present, since an annotated
+location must stay addressable.
+\item[Outputs] \texttt{output.value}, the recorded span output, including tool returns.
+\item[Context] \texttt{input.value}, the serialised message list the model received.
+\end{description}
+
+Six further components are ablated alongside them: \emph{kind}
+(\texttt{openinference.span.kind}), \emph{status} (code and message), \emph{duration},
+\emph{topology} (parent/child nesting and span order), \emph{diagnostics} (logs and events) and
+\emph{telemetry} (token counts, model name). Diagnostics is withheld in every configuration we
+report and is never tested alone. Withheld components are omitted from the serialisation but spans
+are never deleted, so every annotated location stays addressable. Withholding topology flattens the
+tree and randomises span order under a fixed seed.
+
+Every field value is serialised to a 1{,}500-character prefix, identically in every configuration,
+so every original structured comparison is scoped to that prefix; the fraction retained differs by field. For \texttt{input.value} we also
+run the clip lifted, which is how the field is tested at full length. The clip matters most where
+volume is: over the 117 GAIA traces context is 10.5M tokens untruncated against 1.3M for outputs,
+84\% of all content, but half of its spans exceed the clip and only 6.4\% of its tokens survive it,
+leaving context at 40\% of what the full serialisation carries. A bare percentage of volume below is
+a share of untruncated trace content, \%raw is against the raw JSON, and shares of what an arm was
+actually given are named as such.
+
+\paragraph{Protocol.} We first establish that the measurement discriminates at all, by comparing the
+full structured configuration against identity alone. We then remove single components to establish
+necessity, and compare the smallest surviving configuration against the full trace and against the
+raw dump. The original paired comparisons use traces both configurations parsed, with
+bootstrap 95\% intervals over 20{,}000 resamples and two-sided sign tests. Aggregate tables count
+unparseable outputs as zero. The follow-up table reports both complete-case and zero-filled
+comparisons explicitly, including failures in each arm. Running the full configuration twice against itself gives a run-to-run
+difference of $+0.029$ location accuracy on 28 paired traces. This descriptive estimate is not a pre-specified non-inferiority margin and does not transfer between judges.
+
+\paragraph{Reproducibility.} Every arm is recorded in a manifest carrying the pinned model
+identifier, reasoning effort, temperature, per-arm input and output token counts, cost, the count of
+context-window failures, and a hash over that arm's judge completions. The original supplementary archive holds the original manifests, serialiser, scoring and pairing scripts, and judge completions. The camera-ready additions are recomputed from retained follow-up completions, and Appendices~\ref{app:metrics} to~\ref{app:compute} report the four
+localisation metrics per configuration, the length-matched control, the chance baselines in full,
+and a labelling defect we found in AEGIS and reported upstream.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=280pt]{fig_volume_accuracy.pdf}
+\caption{What each field is worth. Every row is one configuration's paired difference from the
+minimal configuration in location accuracy, over the traces both parsed, with a bootstrap 95\%
+interval; its share of raw token volume is in the label. Rows whose interval crosses zero are
+configurations the interval does not separate from the minimal one, including the full serialisation
+on \textsc{gemini-2.5-flash} at 2.6 times the tokens. The lower block varies one field's length instead: context added
+back at two lengths, the prefix comparison unresolved and the whole field costing about 0.13 on the two original judges, and the
+outputs clip lifted, which neither judge separates from the clipped configuration.}
+\label{fig:paired}
+\end{figure}
+
+\input{gen_main}
+
+
+\section{Results}
+
+\subsection{The measurement discriminates}
+
+Location accuracy is recall over span identifiers, so adding predicted spans cannot reduce it. Weighted category F1 also counts false positives and has no such monotonicity property. Its chance baseline must therefore be matched to the configuration's
+\emph{own} prediction count, not to the gold count. Table~\ref{tab:main} reports it, matched over
+200 trials. Every content-bearing configuration stands clear of its own baseline, by 9.5 to 14.0
+standard deviations on \textsc{gemini-2.5-flash} and 11.2 to 16.0 on \textsc{minimax-m3}, and every
+content-free one sits on it, between $-1.9$ and $+1.4$. Identity alone appears to fall an order of
+magnitude below a gold-cardinality baseline (0.231) only because that baseline names 3.34 spans per
+trace against identity's 0.35; matched, they coincide.
+
+\subsection{Outputs are necessary}
+
+Withholding the outputs collapses location accuracy from 0.381 to 0.063, while outputs with identity
+and two near-free metadata fields attain 0.390, an improvement over identity alone of 0.406 (CI
+$[0.333, 0.482]$, $p < 0.001$), better on 71 of 104 traces and worse on none, with precision rising
+from 0.042 to 0.347 so the gain is not a counting artifact.
+
+To test clipping, we compare prefixes with full outputs. The original field carries the same 1{,}500-character prefix as everything
+else, keeping 43.3\% of its tokens, so we ran it unclipped too. Neither judge separates the two:
+paired $-0.032$ (CI $[-0.103, +0.038]$, $p = 0.652$) on \textsc{gemini-2.5-flash} and $+0.051$ (CI
+$[-0.005, +0.110]$, $p = 0.349$) on \textsc{minimax-m3}, leaning opposite ways, at 4.86\% of raw
+volume against 2.33\%. The output field is necessary in these ablations. The intervals do not establish that the 1{,}500-character prefix preserves accuracy within a chosen tolerance.
+
+Metadata without content is insufficient, reaching 0.069 and joint 0.000, at its own matched chance.
+Execution status is nearly orthogonal to annotated failure: of 352 gold error locations on GAIA only
+27 coincide with a span the runtime marked \texttt{Error}, and 52 of 98 traces contain no such span
+while the median trace carries three failures. What production observability alerts on is not what a
+reviewer must attribute.
+
+\subsection{Reduction versus the full trace, on two judges}
+
+The two judges do not answer this the same way, and the difference between them is the result. On
+\textsc{gemini-2.5-flash} nothing separates them. Paired over the 106 traces both parse, the minimal
+configuration differs from the full structured serialisation by $+0.024$ location accuracy
+(Figure~\ref{fig:paired}; CI $[-0.056, +0.103]$, $p = 0.141$), and the precision-aware metrics
+disagree about the sign (Appendix Table~\ref{tab:precision}). This is a null result and we report it as one:
+no difference resolved by the measures we applied, using about 1/2.6 of the full structured serialisation tokens and 1/43 of the raw-dump tokens.
+
+On \textsc{minimax-m3} the reduced trace \emph{wins} on every metric, leading by $+0.089$ macro-F1
+while emitting slightly \emph{more} predictions, so the advantage is not bought by guessing more
+often.
+
+These original comparisons do not establish a judge-independent sufficiency claim. The Flash
+90\% interval for minimal minus full is $[-0.044,+0.090]$, so losses of up to 0.044 remain
+compatible with the one-sided 95\% bound. Both ends exceed the earlier $\pm0.029$ descriptive
+rerun difference. The 0.044 bound was observed after the experiment; it is not a pre-specified
+margin. Follow-up bounds are 0.065 for Pro and 0.046 for Opus (Table~\ref{tab:strong}).
+We therefore make no non-inferiority claim.
+
+\subsection{Context effects on the two original judges}
+
+Within the full serialisation, withholding context changes location accuracy by $-0.054$ (paired
+over 102 traces, CI $[-0.119, +0.010]$, $p = 0.054$). That is a null, but a bounded one, since every
+structured arm carries a 1{,}500-character prefix, 6.4\% of this field's tokens.
+
+So we ran the field at full length, holding everything else fixed: three arms adding context to the
+minimal configuration in increasing amounts, same serialiser, outputs and identifiers
+(Figure~\ref{fig:paired}, lower block). The prefix comparison remains unresolved, at paired
+$-0.020$ (CI $[-0.085, +0.043]$, $p = 0.761$). The full-field comparison detects a loss of $0.126$ location
+accuracy on \textsc{gemini-2.5-flash} (CI $[+0.048, +0.202]$, $p < 0.001$) and $0.133$ on
+\textsc{minimax-m3} (CI $[+0.069, +0.200]$, $p < 0.001$), one-sided lower bounds $+0.061$ and
+$+0.079$.
+
+The judges get there differently, and we report that as the split it is (Appendix Table~\ref{tab:precision},
+last row). \textsc{minimax-m3} loses on every metric. \textsc{gemini-2.5-flash} turns conservative
+instead, naming 2.57 spans per trace against 3.91, so its precision rises while recall and micro-F1
+fall and its macro-F1 interval touches zero. Harm on the benchmark's own metric under both judges,
+on all four metrics under one.
+
+This controlled field-length comparison shows a context penalty on these two judges without changing the serialiser. It does not establish that the same mechanism explains every raw-dump difference.
+
+\subsection{No evidence that ordering helps}
+
+Two configurations differ in exactly one component, the topology, and both also withhold context.
+Paired over the 98 traces both parse, flattening and randomising order scores 0.377 against 0.325
+preserved ($+0.053$, CI $[-0.018, +0.124]$, $p = 0.117$; Table~\ref{tab:main} scores unparsed output
+zero over all 117, giving 0.349 and 0.333 for the same pair) at matched prediction counts and
+precision. The interval spans zero, so this is a failure to detect an effect rather than a
+demonstration that none exists. The recommended configuration is itself evaluated on
+order-randomised spans.
+
+\subsection{Scope: the other two metrics peak elsewhere}
+
+The benchmark reports three metrics and our recommendation is scoped to the first. On localisation
+the raw dump is the worst of the content-bearing configurations on \textsc{gemini-2.5-flash} under
+either convention: 0.332 under TRAIL's own \texttt{trail\_native} rule, which drops unparseable
+traces, or 0.301 scoring them zero. We quote the first, the figure less favourable to us, and
+tabulate the second. Paired over the 97 traces both parse, the minimal configuration leads the raw
+dump by $+0.101$ (CI $[+0.018, +0.182]$, $p = 0.001$) at comparable precision (0.369 against
+0.358). Under precision weighting that lead is not resolved on either judge
+(Appendix Table~\ref{tab:precision}).
+
+On categorisation the ordering inverts. The raw dump attains the best category F1, 0.383 against
+0.366 minimal and 0.339 full, and the largest margin over its own matched chance; on the joint
+metric an intermediate configuration wins, 0.125 against 0.105 raw and 0.079 minimal. Context does
+not explain that inversion, since the structured arm carrying it scores below the one without.
+Finding \emph{where} a run went wrong means finding the output that looks wrong; naming \emph{what
+kind} of error it was evidently draws on something else in the raw representation that our
+decomposition does not isolate.
+
+Category F1 needs the same correction as localisation. It is a weighted multi-label score over a
+21-dimensional presence vector in which location plays no part. It is not monotone in prediction count: false positives can lower F1. Nevertheless, a baseline that reads nothing and names all twenty-one reaches 0.473, above every
+configuration we ran. Matched on cardinality instead, with each configuration's own number of
+categories drawn from the corpus prior over 200 trials, chance sits 4.0 to 6.9 standard deviations
+below all three (raw 0.383 against $0.259 \pm 0.018$, minimal 0.366 against $0.277 \pm 0.019$, full
+0.339 against $0.262 \pm 0.019$), so categorisation carries real signal and the raw dump holds the
+largest margin over its own baseline.
+
+\subsection{Out-of-domain transfer}
+
+On the SWE-Bench split the minimal configuration attains location accuracy 0.177, joint 0.012 and
+category F1 0.324, against 0.024, 0.000 and 0.301 for the raw dump on the same 31 traces and judge.
+The gap is wider than on GAIA and is internal rather than against published figures. It is not only
+fragility: on the traces each configuration did parse, raw reaches 0.044 over 17 against 0.189 over
+29. Raw also returns no parseable output on 14 of 31 traces (8 over the context window, 2 truncated
+at the output cap, 2 empty, 2 malformed JSON) against 2 for the minimal configuration, so at this
+trace size the raw representation is operationally fragile as well as less accurate.
+
+\subsection{Follow-up comparisons on stronger judges}
+\label{sec:strong}
+The context penalty is not detected on either follow-up judge. Minimal minus full-context
+accuracy, with failures scored zero over all 117 GAIA traces, is $-0.028$ for Pro
+(95\% CI $[-0.070,+0.014]$) and $-0.009$ for Opus ($[-0.044,+0.026]$).
+Complete-case estimates lead to the same non-detection (Table~\ref{tab:strong}).
+Opus reaches 0.532 on minimal and 0.551 on full structured input, so the follow-up also raises
+absolute accuracy above the original judges. Neither judge establishes equivalence or a context
+benefit: their intervals include zero. The original penalty is judge-relative.
+
+\input{strong_judges}
+
+\section{Redundancy of Context Replay}
+\texttt{input.value} contains the serialised messages provided to the model. We measure novelty
+with 15-word shingles, comparing each span with text seen earlier in the same trace. Median
+per-trace novelty is 0.344 for context on GAIA and 0.089 on SWE-Bench, against 0.954 and 0.925
+for outputs. The volume-weighted repeated shares are 85.7\% and 90.9\%, respectively; these use
+a different weighting from the per-trace medians. Only 14.4\% of context content also appears in
+outputs, while 60.1\% of output content appears nowhere in context.
+
+These measurements describe repetition; they do not identify its causal effect on localisation.
+We did not separate replayed from non-repeated context in a deduplication arm. On Flash,
+full context reduces predicted spans from 3.91 to 2.57 per trace, while a length-matched filler
+control increases them. This distinguishes the two interventions but does not prove that redundancy
+causes the penalty. The stronger-judge non-detections further limit that interpretation.
+
+\section{Two External Corpora}
+
+TraceElephant \citep{traceelephant} reports the reverse of our result: full traces beating a
+partial-observation arm by up to 76\%, 28.1\% against 16\% step accuracy. But that arm removes model
+inputs, trace metadata, step identifiers and agent names together, so it cannot say which the loss
+belongs to. Outputs \emph{with} identifiers, our minimal configuration in their schema, is a
+condition they do not run. We ran it under their frozen prompt and scorer with Gemini 2.5 Flash at temperature zero
+(Appendix Table~\ref{tab:replications}). Our runner does not reproduce their truncate-middle and summarisation fallback chain, so published and rerun scores are not matched controls.
+
+Restoring step identifiers, agent names and a status field to the same output text moves step
+accuracy from 6.85 to 30.14, for 0.08\% of the trace. Neither half works alone: outputs without
+identifiers and identifiers without outputs both score 6.85, 15 of 219 each, and they agree on only
+2 of those 15, which is the same aggregate reached by near-random guessing from opposite directions.
+Their reported collapse is therefore not evidence that model inputs matter, but that outputs and the
+labels naming them are needed together. Against the full serialisation on 60 traces the reduced
+configuration leads 36.67 to 26.67, not distinguishable at that size from no difference. We report
+step accuracy only, since naming the agent of a random step scores 52.04 there, above every
+configuration we ran and above their published output-only figure of 51.
+
+The AEGIS ablation also uses Gemini 2.5 Flash at temperature zero. AEGIS \citep{aegis} stores one content blob per step, so the input/output split cannot be posed on
+it. What can be removed is the metadata naming each agent, and doing so separates the two jobs
+cleanly. Agent attribution collapses from 65.31 to 0.71 micro-F1 while error-type classification is
+untouched, moving 26.19 to 25.17 on an interval spanning zero. The same division of labour holds on
+a third format and a different taxonomy: labels make a step addressable, content says what went
+wrong.
+
+\section{Choosing the Judge's Input}
+The experiments separate output content from addressability. Identifiers let the judge name a
+location, while output text supplies evidence about what happened. The smallest tested TRAIL view
+keeps these fields together with span kind and status, using 2.33\% of raw token volume.
+Its usefulness must be checked under the intended judge and loss tolerance. Full outputs cost
+4.86\% of raw volume; the two original comparisons do not establish that clipping is harmless.
+
+The practical intervention is to construct a reduced input from a retained trace. Withholding a
+field from a judge does not justify deleting it at instrumentation time. Keep full traces when
+error categorisation, prompt-injection reconstruction or input auditing is required, subject to
+applicable data-handling constraints. We measured tokens and diagnostic scores, not privacy or
+leakage. Reduced judge input may reduce the material sent to a service, but this is a motivation
+for the design rather than an evaluated security benefit.
+
+\section{Related Work}
+
+\paragraph{Failure taxonomies and attribution benchmarks.} A fast-growing line of work characterises
+how multi-agent LLM systems fail and asks models to attribute those failures: MAST \citep{mast}
+derives a taxonomy of failure modes, Who\&When \citep{whowhen} poses attribution as identifying the
+responsible agent and step, AEGIS \citep{aegis} injects known modes for controlled ground truth, and
+TRAIL \citep{trail} annotates real OpenTelemetry traces at span level. Even long-context frontier
+models do poorly at the task.
+
+That literature treats the trace as fixed and optimises the judge conditional on it. We treat the
+representation itself as the experimental variable and ask which fields a decision requires, which
+is logically prior: a benchmark that fixes the format also fixes an upper bound on every judge
+evaluated against it, invisible unless the format is varied. TRAIL's OpenTelemetry representation
+is what makes the experiment possible, an argument for field-addressable formats independent of our
+findings.
+
+\paragraph{Agent observability.} A parallel line asks what agent systems should record
+\citep{agentops,agenttrace,beyondblackbox,measuringagents,tracesurvey}. These \emph{propose} what to
+capture on architectural grounds; we measure which captured fields a decision consumes. Dapper
+\citep{dapper} answered trace volume by \emph{sampling}, discarding whole traces rather than
+selecting fields within one.
+
+\paragraph{Oversight and its evidence channel.} Work on scalable oversight asks how a limited
+overseer can supervise a more capable system \citep{scalableoversight}, and debate makes the
+dependence explicit, a judge ruling on evidence the debaters surface \citep{debate}. Control
+protocols go further and assume the monitored system may act against the monitor \citep{aicontrol}.
+All share the premise that oversight quality is bounded by what reaches the overseer.
+\citet{cotmonitor} argue this for chains of thought: a monitorable channel exists today and can be
+lost through ordinary design decisions taken for other reasons. Execution traces are the same kind
+of channel for post-hoc review, and recording everything raises cost and exposure without
+necessarily improving the decision.
+
+\paragraph{Context compression.} Long-context work reduces volume by summarising, reranking or
+truncating an existing artifact \citep{acon}. Our result is complementary and prior: the
+discriminating content is already a structurally identifiable subset of \emph{fields}, so selection
+is available before any lossy compression and is exactly reversible over what it keeps. That field
+is also where tool-using agents accumulate sensitive material \citep{toolprivacy}.
+
+\paragraph{Sufficient information for decisions.} That a decision needs only part of the available
+evidence is an old idea: \citet{simon1955} characterised satisficing on information sufficient for
+the choice at hand, and \citet{endsley1995} separates perception from comprehension and projection.
+The formal counterpart is the value of information \citep{krause2012voi,golovin2011}. $F(S,D)$
+applies that to a fixed artifact and one decision class, and measures the answer rather than
+deriving it.
+
+\section{Limitations}
+The full field ablation covers one benchmark with two original judges. Pro and Opus add only
+three configurations and a repeated minimal arm. No human-reviewer comparison was performed.
+The external corpora test addressability under different schemas and metrics, not the full
+input/output split. The 31-trace SWE-Bench split and 60-trace full-input TraceElephant comparison
+provide limited precision. The reported TraceElephant output-only result of 16\% and our 6.85\%
+are different runs; our controlled comparisons use the latter, not the published score as a control.
+Likewise, TRAIL's published raw score of 0.372 differs from our 0.332 under its parse-dropping convention (0.301 with failures zero). The residual is unresolved; the paper relies on within-run comparisons, not a claim of reproducing the published score.
+
+Neither non-inferiority nor two-sided equivalence is established. In particular, both endpoints
+of Flash's 90\% interval $[-0.044,+0.090]$ exceed $\pm0.029$. The larger 0.044 loss bound was
+not chosen in advance. Topology uses one shuffle seed, and a non-significant difference does not
+show that order is dispensable. The clipping intervals allow gains and losses, and outputs can
+retain information derived from withheld inputs. The raw arm changes serialisation as well as
+fields. These limitations prevent a universal retention or minimum-signal claim.
+
+\section{Conclusion}
+Trace-field selection changes failure-localisation performance and cost. Outputs with identifiers
+carry useful evidence, but the value of replayed context depends on the judge: the penalty found
+on Flash and MiniMax is not detected on Pro or Opus. The smallest tested input is a candidate for
+cheaper localisation, with unresolved accuracy losses, while categorisation and joint attribution
+favour other configurations. Evaluate the input view for the intended decision and retain the
+underlying evidence needed for other audits.
+
+\paragraph{Code repository.} \url{https://github.com/ITMO-NSS-team/what-must-you-log}. Benchmark traces remain subject to their original distribution terms.
+
+\section*{Acknowledgments}
+This work supported by the Ministry of Economic Development of the Russian Federation (IGK 000000C313925P4C0002), agreement No139-15-2025-010
+
+\paragraph{Use of AI tools.} LLMs are the experimental judges. AI tools also assisted manuscript
+revision and offline analysis code, including this camera-ready revision. The study's conclusions
+and submission remain the authors' responsibility.
+
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+
+\section{Localisation Under Four Metrics}
+\label{app:metrics}
+
+\input{gen_precision}
+
+
+The benchmark's \texttt{location\_accuracy} is recall: $|gt \cap pred| / |gt|$, with no penalty for
+predicting extra spans. Because configurations differ in how many spans they predict, the main
+paper reports macro-F1 alongside it for every comparison. This section gives the other two
+precision-aware metrics, and the levels each delta is computed from. \emph{MacF1} averages per-trace F1; \emph{MicF1} pools true and false positives
+over the corpus; \emph{Jacc} is per-trace $|gt \cap pred| / |gt \cup pred|$, averaged.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Levels on both judges. Each configuration is scored on the traces it and the minimal
+configuration both parse, so the denominator varies by row; the paired tables give each $n$.}
+\input{gen_levels}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Paired differences against the minimal configuration, both judges. Positive favours the
+reduced trace. $p$ is a two-sided sign test on per-trace macro-F1. Each row is paired on the traces
+both configurations parsed.}
+\input{gen_paired}
+\end{table}
+
+Two things are visible here that the main text states but cannot show in full.
+
+First, the metrics disagree only on \textsc{gemini-2.5-flash}, and only for the minimal-versus-full
+comparison: recall and micro-F1 favour the reduced trace, macro-F1 and Jaccard the full one, none
+significantly. On \textsc{minimax-m3} all four metrics agree, and agree with the reduced trace, at
+$p = 0.001$.
+
+Second, the identity-only row is the dynamic range. Localisation collapses to 0.021 macro-F1 on one
+judge and 0.008 on the other when the outputs are withheld and only the span skeleton remains. No
+configuration retaining outputs comes near that, and no configuration lacking them recovers.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Location accuracy for both judges across all eight configurations, in the main text's
+convention (unparseable output scored zero, $n{=}117$). Figure~\ref{fig:paired} plots seven of
+these as paired differences from the minimal configuration; this is the record of the levels.}
+\input{gen_locations}
+\end{table}
+
+\section{What the Judges Were Given}
+
+Both judges received TRAIL's \texttt{get\_prompt()} unmodified, at \texttt{temperature=0}, scored by
+TRAIL's \texttt{calculate\_scores.py} unmodified. Only the serialised trace string differs between
+configurations, and it is byte-identical across judges.
+
+\begin{itemize}
+\item \textsc{gemini-2.5-flash}: \texttt{reasoning\_effort} low, \texttt{max\_tokens} 8000, TRAIL's
+own harness setting.
+\item \textsc{minimax-m3}: \texttt{reasoning\_effort} high, \texttt{max\_tokens} 16000. The cap was
+raised after a 20-trace calibration run in which 2 traces hit 8000 mid-answer; a truncated answer is
+an unparseable one, and it would have penalised whichever configuration makes the judge most
+verbose.
+\end{itemize}
+
+Parse failures are scored zero rather than dropped, except where a comparison is explicitly paired,
+in which case only traces both configurations parsed are used. Seven raw traces exceed the
+1{,}048{,}576-token context window on both judges (the same seven) and return no output.
+
+\section{External Corpora and a Dataset Correction}
+
+\input{gen_replications}
+
+Table~\ref{tab:replications} gives both replications in full. The rest of this section
+records a defect the AEGIS run surfaced in that benchmark's labels.
+
+
+The AEGIS replication surfaced a defect in that benchmark's labels which we reported before it was
+fixed upstream, and which materially changes its published numbers. We record it here because
+anything citing AEGIS's reported figures is citing a measurement on labels that have since changed.
+
+On the revision current when the AEGIS paper was written, only \textbf{51.5\%} of ground-truth
+faulty-agent mentions resolved to an agent that actually speaks in the trace, and \textbf{77.0\%}
+after case and punctuation normalisation; 328 of 600 traces were fully resolvable. One framework
+declared ten agents, logged a median of five steps with a two-agent roster, and named culprits whose
+names occur zero times in the record. Because the benchmark's scorer matches agent names exactly,
+roughly a quarter of its labels could not be hit by any judge.
+
+The upstream fix rewrites 231 of 600 records. On the corrected revision the same audit gives
+\textbf{91.3\%} verbatim and \textbf{100.0\%} normalised, with all 600 traces resolvable. Holding
+our protocol fixed, the correction moves the benchmark's average score from 17.60 to 26.60 and
+agent-level micro-F1 from 40.02 to 65.31. Restricting the \emph{old} data to its resolvable subset
+reproduces what the \emph{new} data gives (63.34 agent micro-F1 against 65.31), which supports unresolvable labels as a major contributor without isolating every effect of the revision.
+
+Our protocol reproduces the published \textsc{gemini-2.5-flash} row on the old revision within
+roughly two points on all six of its metrics (average 17.60 against a published 19.55). Routing and retry differences may contribute to the residual: we call the model through a broker rather than
+directly, and their harness retries three times on a JSON parse failure and falls back to an empty
+prediction, which ours does not.
+
+A second, smaller issue: 403 of the 600 records share identifiers, so a run resumed by identifier
+silently skips 197 of them. Our runner keys on identifier plus encounter index, asserted unique
+before any call.
+
+\subsection*{The AEGIS ablation, with intervals}
+
+AEGIS stores one content blob per step, so the input/output split cannot be posed there; what can be
+removed is the metadata naming each agent. Its headline numbers are corpus-level F1, defined only on
+a set of traces, so the resampling unit is the trace: each of 2{,}000 replicates draws 600 traces
+with replacement and rescores every arm on that same draw, which keeps the arms paired. Deltas
+below are signed as removal minus native, so a negative number is a loss caused by removing the
+component; \texttt{results/ae\_stats.json} stores them the other way round.
+
+Removing metadata destroys agent attribution and leaves error-type classification untouched.
+Agent micro-F1 falls from 65.31 to 0.71 ($-64.60$, CI $[-67.75, -61.25]$), while error micro-F1
+moves from 26.19 to 25.17, an interval spanning zero ($-1.02$, CI $[-2.79, +0.70]$, $p = 0.25$);
+error macro-F1 likewise ($-0.83$, CI $[-2.78, +1.09]$, $p = 0.39$). Dropping to content alone gives
+the same picture: agent micro-F1 0.87, error micro-F1 26.81, the latter indistinguishable from the
+native arm ($+0.62$, CI $[-1.27, +2.47]$, $p = 0.52$).
+
+This is the division of labour the main text reports on TRAIL, on a third format and taxonomy: the
+labels that make a step addressable carry attribution, and the content carries what kind of error it
+was. It is not a replication of the input/output result, and we do not present it as one.
+
+\section{Chance Baselines}
+
+Agent-level attribution metrics in this literature are reported against random baselines that are
+much weaker than a guesser who has read the roster, which makes reported margins look larger than
+they are.
+
+On TraceElephant, a guesser that picks a uniformly random step and names the agent that took it
+scores \textbf{52.04\%} agent accuracy, above every configuration we ran, and above that
+benchmark's own published output-only figure of 51. Its median trace has two distinct agents. Step
+accuracy has no such problem: chance is 5.96\% against a published full-trace 28.1\%. We therefore
+report step accuracy for that corpus and draw no agent-level conclusion from it.
+
+On AEGIS, a cardinality-matched guesser drawing the right number of agents from the roster of agents
+that actually speak scores \textbf{54.66} agent micro-F1 on the corrected data, against a published
+Random baseline of 4.54 and a published \textsc{gemini-2.5-flash} of 42.02.
+
+For category F1 on TRAIL, a baseline naming all twenty-one categories empirically scores 0.473 while reading nothing. Weighted F1 is not monotone in prediction count; this observation does not imply that adding labels always improves it. Matched baselines draw each configuration's own number of distinct categories from
+the corpus prior.
+
+\section{Compute}
+\label{app:compute}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Original judge calls, including calibration runs that informed but do not
+appear in any reported figure. This table predates the Pro and Opus follow-up runs. Prices are the broker's published per-million-token rates at time of
+use.}
+\input{gen_costs}
+\end{table}
+
+Every judge completion is retained, one file per trace per configuration, together with per-trace
+token counts, the scoring scripts, and a manifest recording model identifiers, sampling parameters,
+output hashes and dataset revisions. The hosted judges cannot be regenerated bit-for-bit; the
+completions are released so that scoring can be re-run without them.
+
+No model is trained or fine-tuned here and no GPU is used. Both judges are hosted models reached
+through a commercial inference broker, so the only local computation is serialisation and scoring:
+Python 3.12.3 on Linux 6.6 (WSL2), 20 logical cores and 7\,GB of RAM, with \texttt{numpy} 2.4.4,
+\texttt{scikit-learn} 1.8.0 and \texttt{tiktoken} 0.12.0. Scoring the entire corpus of completions
+takes a few minutes on that machine. Randomness enters in three places, each seeded and each
+reproducible: span-order shuffling under a fixed seed, bootstrap resampling at seed 0 over 20{,}000
+draws, and the chance baselines, which use one seed per trial indexed from a fixed base.
+\section{Alternative Renderings of Tables~\ref{tab:corpora} and~\ref{tab:main}}
+
+Nothing in this section is new. The five figures redraw the corpus survey, the field-truncation
+accounting given in Setting, and the main results table. They are here because the dispersion and
+the volume accounting are easier to see than to read. They are generated by
+\texttt{make\_media\_split.py} from the same \texttt{results/*.json} the tables come from, so a
+figure and a table cannot disagree.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{F1_corpus_spread.pdf}
+\caption{Ten public agent-failure corpora disagree by two orders of magnitude in the median and by
+nearly four across individual traces. One row per corpus of Table~\ref{tab:corpora} on a log axis,
+the bar spanning the smallest trace to the largest and the filled dot marking the median, with the
+trace count in parentheses. Blue marks the four corpora that store the model's input separately
+from its output; the other six cannot be ablated field-wise at all, because the fields do not exist
+separately. Values are the measurements Table~\ref{tab:corpora} rounds for display.}
+\label{fig:f1}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{F2_tokens_per_step.pdf}
+\caption{Run length is not what varies. Median steps per trace stay within 10 to 31 across the six
+corpora that report step counts, while median tokens per \emph{step} run from 92 in AFTraj to
+5{,}016 in TraceElephant, a 55$\times$ spread. What differs between corpora is how much gets written
+down at each step, and where a corpus states a reason, it tracks the decision that corpus serves.}
+\label{fig:f2}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.58\linewidth]{F3_trace_composition.pdf}
+\caption{Context is 84\% of what a trace records and 40\% of what the judge was given. TRAIL's 117
+GAIA traces by component, as recorded and after serialisation. Diagnostics is folded into
+\emph{everything else} here because at 4.6\% of the untruncated bar it cannot hold a label;
+Figure~\ref{fig:f4} breaks out every component separately.}
+\label{fig:f3}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{F4_clip_per_component.pdf}
+\caption{Each component before and after the serialiser's 1{,}500-character-per-field clip, over the
+same 117 traces. The clip is uniform across configurations, so it biases no comparison, but its
+effect is not uniform: 6.4\% of context tokens survive it against 43\% of output tokens, because
+context is where the long values sit. That is why the context result is reported at three lengths,
+none, a 1{,}500-character prefix and the whole field, rather than at one.}
+\label{fig:f4}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{F5_volume_accuracy.pdf}
+\caption{What each configuration costs and what it buys. Location accuracy against token volume for
+all eight configurations on both judges, log volume axis, unparsed completions scored zero over all
+117 traces, matching Table~\ref{tab:main}. Labels name the \textsc{gemini-2.5-flash} point of each
+pair. The grey bars are the cardinality-matched chance floor at $\pm2$ standard deviations for that
+configuration's own number of predictions, drawn per configuration rather than joined into a curve
+because matched chance depends on how many spans a configuration predicted, not on how many tokens
+it was given. Removing \texttt{output.value} drops both judges into that floor, while every
+configuration retaining it stays 9 to 16 standard deviations clear of it, and the raw JSON dump
+scores lower than the minimal configuration on both judges at 43$\times$ the tokens.}
+\label{fig:f5}
+\end{figure}
+
+
+\end{document}

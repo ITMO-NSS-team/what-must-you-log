@@ -1,0 +1,10 @@
+# Optional dependencies for the upstream TRAIL scorer and model runners.
+anthropic
+litellm
+numpy
+openai
+python-dotenv
+scikit-learn
+scipy
+tiktoken
+tqdm
